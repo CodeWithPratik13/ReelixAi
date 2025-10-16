@@ -1,0 +1,6 @@
+file '183827-1920x1080-desktop-full-hd-jujutsu-kaisen-tv-series-wallpaper-photo.jpg'
+duration 5
+file '184823-1220x2160-phone-hd-jujutsu-kaisen-tv-series-wallpaper.jpg'
+duration 5
+file '184305-1080x1920-phone-full-hd-jujutsu-kaisen-tv-series-background.jpg'
+duration 5

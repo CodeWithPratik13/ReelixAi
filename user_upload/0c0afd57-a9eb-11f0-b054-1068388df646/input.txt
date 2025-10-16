@@ -1,0 +1,10 @@
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\0c0afd57-a9eb-11f0-b054-1068388df646\8431547.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\0c0afd57-a9eb-11f0-b054-1068388df646\6294122.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\0c0afd57-a9eb-11f0-b054-1068388df646\184305-1080x1920-phone-full-hd-jujutsu-kaisen-tv-series-background.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\0c0afd57-a9eb-11f0-b054-1068388df646\184305-1080x1920-phone-full-hd-jujutsu-kaisen-tv-series-background.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\0c0afd57-a9eb-11f0-b054-1068388df646\7132076.jpg'
+duration 5

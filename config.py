@@ -1,0 +1,1 @@
+Elevenlab_api_key = "sk_ce41c36f36056697d4334f0d34618fb65ff9dfddcddc1324"  # Replace with your actual API key

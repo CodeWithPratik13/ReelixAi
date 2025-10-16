@@ -1,0 +1,6 @@
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\d54c6739-a84a-11f0-98af-1068388df646\8431547.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\d54c6739-a84a-11f0-98af-1068388df646\184305-1080x1920-phone-full-hd-jujutsu-kaisen-tv-series-background.jpg'
+duration 5
+file 'C:\Users\ASUS\Desktop\Reelix_Ai\user_upload\d54c6739-a84a-11f0-98af-1068388df646\7132076.jpg'
+duration 5

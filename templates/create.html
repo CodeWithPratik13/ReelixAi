@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reel - ReelixAI{% endblock %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+  <div class="container">
+    <div class="upload-container">
+      <h1 class="upload-title">Create Your Reel</h1>
+      <p class="upload-instructions">
+        Upload your images and enter or generate text for voice narration.
+      </p>
+
+      <!-- ✅ Single main form -->
+      <form action="/create" enctype="multipart/form-data" method="POST" id="reelForm">
+        <div id="fileInputs">
+          <div class="file-input-group">
+            <input name="file1" type="file" class="file-input" accept="image/*" />
+            <input name="uuid" type="hidden" value="{{myid}}">
+            <button type="button" class="remove-file-btn" onclick="removeFileInput(this)" disabled>×</button>
+          </div>
+        </div>
+        <br>
+        <button type="button" class="add-file-btn" onclick="addFileInput()">+ Add File</button>
+        <br><br>
+
+        <!-- 🔹 AI Script Generator -->
+        <div class="ai-generator">
+          <h3>🎬 AI Script Generator</h3>
+
+          <label for="topicInput">Enter Topic:</label><br>
+          <input type="text" id="topicInput" 
+            placeholder="e.g. never give up"
+            style="width:50%;height:28px;font-size:14px;padding:4px;border:1px solid #0078f0;border-radius:4px;"><br><br>
+
+          <label for="toneSelect">Select Tone:</label><br>
+          <select id="toneSelect"
+            style="width:50%;height:28px;font-size:14px;padding:4px;border:1px solid #0078f0;border-radius:4px;">
+            <option value="motivational">Motivational 💪</option>
+            <option value="funny">Funny 😂</option>
+            <option value="emotional">Emotional ❤️</option>
+            <option value="educational">Educational 📘</option>
+            <option value="inspirational">Inspirational 🌟</option>
+            <option value="romantic">Romantic 💕</option>
+          </select><br><br>
+
+          <button type="button" class="ai-btn" onclick="generateScript()">✨ Generate with AI</button><br><br>
+
+          <label for="scriptBox">Generated Script:</label><br>
+          <textarea id="scriptBox" name="desc" rows="6" cols="60"
+            placeholder="Your generated script will appear here..."></textarea><br>
+        </div>
+
+        <!-- 🔹 Text for TTS -->
+        <div class="text-input-container">
+          <label for="textInput">Enter or Edit Script (Text to Speech):</label><br>
+          <textarea class="text-input" id="textInput" name="text"
+            placeholder="Enter or generate your script here..." rows="6"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          🎬 Create Reel
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let fileCounter = 2;
+
+// ✅ Add new image input
+function addFileInput() {
+  const container = document.getElementById("fileInputs");
+  const div = document.createElement("div");
+  div.classList.add("file-input-group");
+
+  div.innerHTML = `
+    <input name="file${fileCounter}" type="file" class="file-input" accept="image/*" />
+    <button type="button" class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+  `;
+
+  container.appendChild(div);
+  fileCounter++;
+
+  // Enable all remove buttons
+  document.querySelectorAll(".remove-file-btn").forEach(btn => btn.disabled = false);
+}
+
+// ✅ Remove image input
+function removeFileInput(button) {
+  const group = button.parentElement;
+  group.remove();
+
+  const groups = document.querySelectorAll(".file-input-group");
+  if (groups.length === 1) {
+    groups[0].querySelector(".remove-file-btn").disabled = true;
+  }
+}
+
+// ✅ AI Script Generator
+async function generateScript() {
+  const topic = document.getElementById("topicInput").value.trim();
+  const tone = document.getElementById("toneSelect").value;
+
+  if (!topic) {
+    alert("Please enter a topic!");
+    return;
+  }
+
+  try {
+    const response = await fetch("/generate_script_api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic, tone })
+    });
+
+    const data = await response.json();
+    if (data.script) {
+      document.getElementById("scriptBox").value = data.script;
+      document.getElementById("textInput").value = data.script;
+    } else {
+      alert("Failed to generate script. Try again.");
+    }
+  } catch (err) {
+    console.error("Error generating script:", err);
+    alert("Something went wrong. Please try again.");
+  }
+}
+</script>
+{% endblock %}

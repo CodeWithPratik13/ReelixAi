@@ -1,0 +1,7 @@
+1. flask
+2. gunicorn
+3. werkzeug
+4. ffmpeg-python
+5. requests
+6. python-dotenv
+7. ELEVEN LAB API
